@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Three.js OBJ Viewer</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<div id="file-sidebar">
+  <button id="sidebar-toggle" type="button" aria-expanded="false" aria-controls="sidebar-content">Files</button>
+  <div id="sidebar-content">
+    <h1 id="sidebar-title">Scene Files</h1>
+    <div id="sidebar-top" class="sidebar-section">
+      <h2 class="section-title">Bundle</h2>
+      <label class="file-btn" id="btn-zip" data-type="zip">
+        Click or drop ZIP bundle
+        <input type="file" accept=".zip" data-type="zip" />
+      </label>
+    </div>
+
+    <div id="sidebar-bottom" class="sidebar-section">
+      <h2 class="section-title">Individual Files</h2>
+      <label class="file-btn" id="btn-obj" data-type="obj">
+        Click or drop OBJ file
+        <input type="file" accept=".obj" data-type="obj" />
+      </label>
+      <label class="file-btn" id="btn-mtl" data-type="mtl">
+        Click or drop MTL file
+        <input type="file" accept=".mtl" data-type="mtl" />
+      </label>
+      <label class="file-btn" id="btn-prj" data-type="prj">
+        Click or drop PRJ file
+        <input type="file" accept=".prj" data-type="prj" />
+      </label>
+      <label class="file-btn" id="btn-xyz" data-type="xyz">
+        Click or drop XYZ file
+        <input type="file" accept=".xyz,.txt" data-type="xyz" />
+      </label>
+    </div>
+
+    <div class="sidebar-footer">
+    <div id="model-sync-status">models/: waiting for files</div>
+    <button id="load-btn" disabled>Load Scene</button>
+    </div>
+  </div>
+</div>
+
+<div id="status">Select an OBJ file to begin</div>
+
+<div id="info-panel">
+  <strong style="color:#ccc;">Controls</strong><br />
+  Left-click + drag: Rotate<br />
+  Scroll: Zoom<br />
+  Right-click + drag: Pan
+</div>
+
+<script type="module" src="/main.js"></script>
+</body>
+</html>
