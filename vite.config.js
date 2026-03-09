@@ -2,7 +2,7 @@ const fs = require('fs/promises');
 const path = require('path');
 const { defineConfig } = require('vite');
 
-const modelsDir = path.resolve(__dirname, 'models');
+const MODELS_DIR = path.resolve(__dirname, 'models');
 
 function sanitizeFileName(name) {
   return path.basename(name).replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -24,8 +24,8 @@ module.exports = defineConfig({
         server.middlewares.use(async (req, res, next) => {
           if (req.method === 'GET' && req.url === '/api/models/manifest') {
             try {
-              await fs.mkdir(modelsDir, { recursive: true });
-              const entries = await fs.readdir(modelsDir, { withFileTypes: true });
+              await fs.mkdir(MODELS_DIR, { recursive: true });
+              const entries = await fs.readdir(MODELS_DIR, { withFileTypes: true });
               const files = entries
                 .filter((entry) => entry.isFile())
                 .map((entry) => entry.name);
@@ -47,8 +47,8 @@ module.exports = defineConfig({
               const payload = JSON.parse(raw || '{}');
               const incoming = Array.isArray(payload.files) ? payload.files : [];
 
-              await fs.mkdir(modelsDir, { recursive: true });
-              const existing = new Set(await fs.readdir(modelsDir));
+              await fs.mkdir(MODELS_DIR, { recursive: true });
+              const existing = new Set(await fs.readdir(MODELS_DIR));
 
               const saved = [];
               const skipped = [];
@@ -66,7 +66,7 @@ module.exports = defineConfig({
                   continue;
                 }
 
-                const outPath = path.join(modelsDir, safeName);
+                const outPath = path.join(MODELS_DIR, safeName);
                 const buffer = Buffer.from(file.contentBase64, 'base64');
                 await fs.writeFile(outPath, buffer);
                 existing.add(safeName);
